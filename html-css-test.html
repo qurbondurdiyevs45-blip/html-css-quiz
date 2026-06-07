@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML & CSS — To'liq Test Platformasi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e27;--bg2:#111634;--card:#1a2049;--card2:#232b5f;
+  --accent:#6366f1;--accent2:#a855f7;--accent3:#ec4899;
+  --ok:#10b981;--ok-bg:rgba(16,185,129,.15);
+  --err:#ef4444;--err-bg:rgba(239,68,68,.15);
+  --text:#f1f5f9;--muted:#94a3b8;--border:#2a3268;
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;
+  background-image:radial-gradient(circle at 20% 0%,rgba(99,102,241,.15) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(168,85,247,.12) 0%,transparent 50%),radial-gradient(circle at 50% 50%,rgba(236,72,153,.08) 0%,transparent 50%);background-attachment:fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px}
+/* HERO */
+.hero{text-align:center;padding:60px 20px 40px;position:relative}
+.hero-badge{display:inline-block;padding:6px 16px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);border-radius:100px;color:#a5b4fc;font-size:.85rem;font-weight:600;margin-bottom:20px;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;background:linear-gradient(135deg,#fff 0%,#a5b4fc 50%,#c084fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;margin-bottom:16px}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:600px;margin:0 auto 30px}
+.hero-stats{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:30px}
+.hs{text-align:center}
+.hs-num{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hs-lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+/* TOPIC GRID (home) */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:30px}
+.topic-card{background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--border);border-radius:20px;padding:24px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.topic-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));opacity:0;transition:opacity .3s}
+.topic-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 40px rgba(99,102,241,.25)}
+.topic-card:hover::before{opacity:1}
+.topic-emoji{font-size:2.5rem;margin-bottom:12px;display:block}
+.topic-name{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.topic-meta{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.topic-arrow{font-size:1.2rem;color:var(--accent)}
+.topic-progress{height:4px;background:rgba(99,102,241,.15);border-radius:4px;margin-top:10px;overflow:hidden}
+.topic-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .5s}
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(10,14,39,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 16px;margin:-24px -16px 0}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:800;font-size:1.1rem;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.nav-pill{background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);padding:6px 14px;border-radius:100px;font-size:.85rem;color:#a5b4fc;font-weight:600}
+.back-btn{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.9rem;transition:all .2s;display:flex;align-items:center;gap:6px}
+.back-btn:hover{background:var(--card);border-color:var(--accent)}
+/* TOPIC PAGE */
+.topic-hero{padding:40px 0 20px;text-align:center}
+.topic-hero .e{font-size:4rem;display:block;margin-bottom:10px}
+.topic-hero h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.topic-hero p{color:var(--muted)}
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0;background:var(--card);padding:16px;border-radius:16px;border:1px solid var(--border)}
+.sb{text-align:center}
+.sb-v{font-size:1.5rem;font-weight:800}
+.sb-v.ok{color:var(--ok)}
+.sb-v.err{color:var(--err)}
+.sb-l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.progress-track{height:8px;background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:24px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));width:0;transition:width .4s;border-radius:8px}
+/* QUESTIONS */
+#qlist{display:flex;flex-direction:column;gap:16px}
+.q{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:22px;animation:slideIn .3s ease;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.q-head{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.q-num{flex-shrink:0;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;box-shadow:0 4px 12px rgba(99,102,241,.4)}
+.q-text{flex:1;font-size:1.02rem;font-weight:600;padding-top:6px}
+.q-text code{background:rgba(99,102,241,.2);padding:2px 8px;border-radius:6px;font-size:.9em;color:#c4b5fd;font-family:'Fira Code',monospace}
+.opts{display:grid;gap:10px}
+/* Variant layouts per topic for visual variety */
+.topic-class .opts,.topic-flexbox .opts{grid-template-columns:1fr 1fr}
+.topic-grid .opts{grid-template-columns:1fr 1fr}
+.topic-position .opts{grid-template-columns:1fr}
+@media(max-width:640px){.topic-class .opts,.topic-flexbox .opts,.topic-grid .opts{grid-template-columns:1fr}}
+.opt{background:rgba(10,14,39,.6);border:2px solid var(--border);padding:13px 16px;border-radius:12px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit;font-size:.95rem;display:flex;align-items:center;gap:12px;transition:all .2s;width:100%}
+.opt-letter{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;transition:all .2s}
+.opt:hover:not(:disabled){border-color:var(--accent);transform:translateX(3px);background:rgba(99,102,241,.08)}
+.opt:hover:not(:disabled) .opt-letter{background:var(--accent);color:#fff}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok);color:#a7f3d0}
+.opt.correct .opt-letter{background:var(--ok);color:#fff}
+.opt.correct::after{content:'✓';margin-left:auto;font-size:1.3rem;font-weight:800;color:var(--ok)}
+.opt.wrong{background:var(--err-bg);border-color:var(--err);color:#fecaca}
+.opt.wrong .opt-letter{background:var(--err);color:#fff}
+.opt.wrong::after{content:'✕';margin-left:auto;font-size:1.3rem;font-weight:800;color:var(--err)}
+.opt:disabled{cursor:not-allowed}
+.feedback{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:.9rem;display:none}
+.feedback.show{display:block;animation:slideIn .25s}
+.feedback.ok{background:var(--ok-bg);color:#a7f3d0;border-left:3px solid var(--ok)}
+.feedback.err{background:var(--err-bg);color:#fecaca;border-left:3px solid var(--err)}
+/* RESULT */
+.result{margin-top:30px;padding:40px 24px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));border-radius:24px;text-align:center;display:none;box-shadow:0 30px 60px rgba(99,102,241,.4)}
+.result.show{display:block;animation:slideIn .5s}
+.result h3{font-size:1.8rem;margin-bottom:10px}
+.result .score{font-size:4rem;font-weight:900;margin:15px 0}
+.result .msg{font-size:1.2rem;opacity:.95}
+.actions{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.btn{padding:13px 28px;border:none;border-radius:12px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;transition:all .2s}
+.btn-pri{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 20px rgba(99,102,241,.4)}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(99,102,241,.5)}
+.btn-sec{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3)}
+.btn-sec:hover{background:rgba(255,255,255,.1)}
+.hidden{display:none!important}
+footer{text-align:center;padding:40px 20px 20px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="showHome()">⚡ TestLab</div>
+    <button class="back-btn hidden" id="backBtn" onclick="showHome()">← Mavzular</button>
+    <div class="nav-pill" id="navPill">9 Mavzu</div>
+  </div>
+</div>
+
+<div id="home">
+  <div class="hero">
+    <span class="hero-badge">🎓 4-chorak yakuniy test</span>
+    <h1>HTML &amp; CSS<br>Bilimingizni sinab ko'ring</h1>
+    <p>9 ta mavzu bo'yicha 270+ savol. Tanlovni bosing — javob darhol ko'rinadi.</p>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-num" id="totalTopics">9</div><div class="hs-lbl">Mavzu</div></div>
+      <div class="hs"><div class="hs-num" id="totalQs">0</div><div class="hs-lbl">Savol</div></div>
+      <div class="hs"><div class="hs-num" id="globalDone">0</div><div class="hs-lbl">Yechilgan</div></div>
+      <div class="hs"><div class="hs-num" id="globalScore">0%</div><div class="hs-lbl">To'g'ri</div></div>
+    </div>
+  </div>
+  <div class="topics" id="topics"></div>
+</div>
+
+<div id="topicView" class="hidden">
+  <div class="topic-hero">
+    <span class="e" id="tEmoji"></span>
+    <h2 id="tName"></h2>
+    <p id="tDesc"></p>
+  </div>
+  <div class="stats-bar">
+    <div class="sb"><div class="sb-v" id="tTotal">0</div><div class="sb-l">Savol</div></div>
+    <div class="sb"><div class="sb-v" id="tDone">0</div><div class="sb-l">Javob</div></div>
+    <div class="sb"><div class="sb-v ok" id="tOk">0</div><div class="sb-l">To'g'ri</div></div>
+    <div class="sb"><div class="sb-v err" id="tErr">0</div><div class="sb-l">Xato</div></div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="tBar"></div></div>
+  <div id="qlist"></div>
+  <div class="result" id="result"></div>
+  <div class="actions">
+    <button class="btn btn-pri" onclick="finish()">✅ Yakunlash</button>
+    <button class="btn btn-sec" onclick="resetTopic()">🔄 Qaytadan</button>
+  </div>
+</div>
+
+<footer>© 2026 TestLab · HTML &amp; CSS 4-chorak testlari</footer>
+</div>
+
+<script>
+const DATA = [{"name": "HTML struktura", "emoji": "🏗️", "questions": [{"q": "HTML nima?", "opts": ["ma'lumotlar bazasi", "dasturlash tili", "operatsion tizim", "veb sahifa strukturasini yaratish tili"], "a": 3}, {"q": "HTML qisqartmasining to'liq nomi nima?", "opts": ["Hyper Tool Markup Language", "Hyper Transfer Markup Language", "HyperText Markup Language", "HighText Machine Language"], "a": 2}, {"q": "HTML hujjati qaysi teg bilan boshlanadi?", "opts": ["`<html>`", "`<body>`", "`<head>`", "`<!DOCTYPE html>`"], "a": 3}, {"q": "HTML hujjatining asosiy tegi qaysi?", "opts": ["`<head>`", "`<body>`", "`<html>`", "`<title>`"], "a": 2}, {"q": "HTML sahifasi odatda nechta asosiy qismdan iborat?", "opts": ["3 ta", "4 ta", "5 ta", "2 ta (head va body)"], "a": 3}, {"q": "`<head>` tegi nima uchun ishlatiladi?", "opts": ["foydalanuvchiga ko'rinadigan matnlar uchun", "jadval yaratish uchun", "rasm joylash uchun", "sahifa haqidagi ma'lumotlarni saqlash uchun"], "a": 3}, {"q": "`<body>` tegi nima uchun ishlatiladi?", "opts": ["CSS yozish uchun", "metadata uchun", "foydalanuvchiga ko'rinadigan kontent uchun", "JavaScript import qilish uchun"], "a": 2}, {"q": "HTML teglari odatda qanday yoziladi?", "opts": ["`{ }`", "`( )`", "`< >`", "`[ ]`"], "a": 2}, {"q": "Ochuvchi teg qanday ko'rinishda bo'ladi?", "opts": ["`<tag>`", "`<tag/>`", "`</tag>`", "tag"], "a": 0}, {"q": "Yopuvchi teg qanday ko'rinishda bo'ladi?", "opts": ["`<tag/>`", "tag/", "`</tag>`", "`<tag>`"], "a": 2}, {"q": "HTML element nima?", "opts": ["faqat matn", "faqat teg", "faqat atribut", "ochuvchi teg, kontent va yopuvchi teg yig'indisi"], "a": 3}, {"q": "`<title>` tegi qayerda joylashadi?", "opts": ["`<main>` ichida", "`<footer>` ichida", "`<body>` ichida", "`<head>` ichida"], "a": 3}, {"q": "`<title>` tegi nima vazifa bajaradi?", "opts": ["jadval yaratadi", "asosiy matn chiqaradi", "brauzer oynasi sarlavhasini belgilaydi", "rasm joylaydi"], "a": 2}, {"q": "HTML teglari katta-kichik harflarga sezgirmi?", "opts": ["faqat HTML5 da", "faqat body ichida", "ha", "yo'q"], "a": 3}, {"q": "HTML atributlari qayerda yoziladi?", "opts": ["ochuvchi teg ichida", "yopuvchi teg ichida", "title ichida", "body tashqarisida"], "a": 0}, {"q": "id atributining vazifasi nima?", "opts": ["matnni formatlash", "elementga noyob identifikator berish", "jadval yaratish", "rasm yuklash"], "a": 1}, {"q": "class atributining vazifasi nima?", "opts": ["rasm qo'shish", "jadval yaratish", "link yaratish", "bir nechta elementlarni guruhlash"], "a": 3}, {"q": "HTML kommentariyasi qanday yoziladi?", "opts": ["`// //`", "`##`", "``", "`/* */`"], "a": 2}, {"q": "HTML faylining kengaytmasi qanday bo'ladi?", "opts": ["`.py`", "`.js`", "`.css`", "`.html`"], "a": 3}, {"q": "HTML hujjatida `<body>` qismi nechta bo'lishi kerak?", "opts": ["1 ta", "2 ta", "3 ta", "cheksiz"], "a": 0}, {"q": "HTML hujjatida `<head>` qismi nechta bo'lishi kerak?", "opts": ["1 ta", "3 ta", "cheksiz", "2 ta"], "a": 0}, {"q": "HTML strukturasi nima uchun kerak?", "opts": ["sahifani to'g'ri tashkil qilish uchun", "operatsion tizim yaratish uchun", "server sozlash uchun", "ma'lumotlar bazasi yaratish uchun"], "a": 0}, {"q": "HTML elementlari ichma-ich joylashishi mumkinmi?", "opts": ["yo'q", "faqat head ichida", "faqat body ichida", "ha"], "a": 3}, {"q": "`<html>` tegi qaysi qismlarni o'z ichiga oladi?", "opts": ["nav va footer", "div va span", "head va body", "title va meta"], "a": 2}, {"q": "Meta ma'lumotlar odatda qayerda joylashadi?", "opts": ["footer qismida", "head qismida", "body qismida", "main qismida"], "a": 1}, {"q": "HTML strukturasi veb sahifaning nimasini belgilaydi?", "opts": ["ranglarini", "server qismini", "skeleti va tuzilishini", "animatsiyalarini"], "a": 2}, {"q": "HTML elementlari tartibli joylashtirilishi kerakmi?", "opts": ["faqat head ichida", "faqat body ichida", "yo'q", "ha"], "a": 3}, {"q": "HTML hujjatining eng tashqi tegi qaysi?", "opts": ["`<body>`", "`<title>`", "`<html>`", "`<head>`"], "a": 2}, {"q": "HTML strukturasining asosiy afzalligi nima?", "opts": ["server yaratish", "internet tezligini oshirish", "sahifani mantiqiy va tartibli tashkil etish", "fayl hajmini kamaytirish"], "a": 2}, {"q": "HTML Struktura mavzusining asosiy vazifasi nima?", "opts": ["veb sahifaning asosiy tuzilishini yaratish", "dizayn yaratish", "ma'lumotlar bazasini boshqarish", "JavaScript yozish"], "a": 0}]}, {"name": "class / id", "emoji": "🏷️", "questions": [{"q": "HTML'da class atributi nima uchun ishlatiladi?", "opts": ["rasm qo'shish uchun", "elementlarni guruhlash uchun", "link yaratish uchun", "elementni o'chirish uchun"], "a": 1}, {"q": "HTML'da id atributi nima uchun ishlatiladi?", "opts": ["elementga noyob nom berish uchun", "matn yozish uchun", "jadval yaratish uchun", "elementlarni guruhlash uchun"], "a": 0}, {"q": "Bir xil class nomi nechta elementda ishlatilishi mumkin?", "opts": ["cheksiz ko'p elementda", "faqat 1 ta elementda", "faqat 2 ta elementda", "faqat 5 ta elementda"], "a": 0}, {"q": "Bir xil id nechta elementda ishlatilishi kerak?", "opts": ["cheksiz elementda", "10 ta elementda", "faqat 1 ta elementda", "2 ta elementda"], "a": 2}, {"q": "CSS'da class qanday belgilanadi?", "opts": ["# belgisi", "@ belgisi", "nuqta (.)", "$ belgisi"], "a": 2}, {"q": "CSS'da id qanday belgilanadi?", "opts": ["nuqta (.)", "@ belgisi", "& belgisi", "# belgisi"], "a": 3}, {"q": "class atributining qiymati qanday yoziladi?", "opts": ["faqat son bilan", "ixtiyoriy nom bilan", "faqat katta harf bilan", "faqat maxsus belgilar bilan"], "a": 1}, {"q": "id atributining qiymati qanday bo'lishi kerak?", "opts": ["noyob bo'lishi kerak", "bo'sh bo'lishi kerak", "takrorlanishi kerak", "faqat son bo'lishi kerak"], "a": 0}, {"q": "class atributi ko'proq qaysi holatda ishlatiladi?", "opts": ["bitta element yaratishda", "bir nechta elementga bir xil stil berishda", "jadval yaratishda", "rasm yuklashda"], "a": 1}, {"q": "id atributi ko'proq qaysi holatda ishlatiladi?", "opts": ["link yaratishda", "barcha elementlarni tanlashda", "rasm joylashda", "bitta maxsus elementni tanlashda"], "a": 3}, {"q": "Bir elementda class va id birga ishlatilishi mumkinmi?", "opts": ["faqat JavaScript da", "yo'q", "ha", "faqat CSS da"], "a": 2}, {"q": "Elementda bir nechta class yozish mumkinmi?", "opts": ["faqat 2 ta", "yo'q", "ha", "faqat 3 ta"], "a": 2}, {"q": "Bir nechta class qanday ajratiladi?", "opts": ["# bilan", "vergul bilan", "nuqta bilan", "bo'sh joy bilan"], "a": 3}, {"q": "`class=\"box red\"` ifodasida nechta class bor?", "opts": ["4 ta", "2 ta", "3 ta", "1 ta"], "a": 1}, {"q": "CSS'da `.menu` nimani bildiradi?", "opts": ["menu id ga ega elementni", "menu classiga ega elementni", "barcha elementlarni", "menu tegi elementini"], "a": 1}, {"q": "CSS'da `#header` nimani bildiradi?", "opts": ["header tegini", "header id ga ega elementni", "barcha headerlarni", "header classiga ega elementni"], "a": 1}, {"q": "class atributi HTMLning qaysi qismida yoziladi?", "opts": ["head tashqarisida", "yopuvchi teg ichida", "body tashqarisida", "ochuvchi teg ichida"], "a": 3}, {"q": "id atributi HTMLning qaysi qismida yoziladi?", "opts": ["yopuvchi teg ichida", "body tashqarisida", "ochuvchi teg ichida", "CSS ichida"], "a": 2}, {"q": "CSS specificity bo'yicha qaysi biri kuchliroq?", "opts": ["universal selector", "id", "class", "tag"], "a": 1}, {"q": "HTML'da class majburiymi?", "opts": ["ha", "faqat div uchun", "faqat p uchun", "yo'q"], "a": 3}, {"q": "HTML'da id majburiymi?", "opts": ["faqat button uchun", "ha", "faqat form uchun", "yo'q"], "a": 3}, {"q": "JavaScript'da elementni id orqali topish osonmi?", "opts": ["yo'q", "faqat HTML bilan", "faqat CSS bilan", "ha"], "a": 3}, {"q": "class atributi asosan qaysi maqsadda ishlatiladi?", "opts": ["stil berish uchun", "ma'lumotlar bazasi uchun", "serverga ulanish uchun", "fayl yuklash uchun"], "a": 0}, {"q": "id atributi sahifa ichidagi linklarda ishlatilishi mumkinmi?", "opts": ["ha", "faqat CSS da", "faqat JavaScript da", "yo'q"], "a": 0}, {"q": "Bir sahifada ikkita bir xil id ishlatish tavsiya etiladimi?", "opts": ["faqat CSS da", "yo'q", "faqat kichik loyihalarda", "ha"], "a": 1}, {"q": "class atributining afzalligi nima?", "opts": ["ko'p elementlarga bir xil uslub berish", "jadval yaratish", "elementni o'chirish", "rasm joylash"], "a": 0}, {"q": "id atributining afzalligi nima?", "opts": ["bitta elementni aniq tanlash", "barcha elementlarni tanlash", "rasm yuklash", "link yaratish"], "a": 0}, {"q": "CSS'da `#main` selector qaysi elementni tanlaydi?", "opts": ["`class=\"main\"` bo'lgan elementni", "main tegini", "barcha elementlarni", "`id=\"main\"` bo'lgan elementni"], "a": 3}, {"q": "CSS'da `.card` selector qaysi elementni tanlaydi?", "opts": ["card tegini", "barcha elementlarni", "`id=\"card\"` bo'lgan elementni", "`class=\"card\"` bo'lgan elementni"], "a": 3}, {"q": "Class va ID mavzusining asosiy vazifasi nima?", "opts": ["server boshqarish", "HTML elementlarini guruhlash va noyob tarzda tanlash", "ma'lumotlar bazasi yaratish", "rasm yuklash"], "a": 1}]}, {"name": "Taglar", "emoji": "🔖", "questions": [{"q": "HTML tag nima?", "opts": ["CSS qoidasi", "JavaScript funksiyasi", "Ma'lumotlar bazasi", "HTML elementlarini belgilovchi maxsus yozuv"], "a": 3}, {"q": "HTML taglari qanday belgilar orasida yoziladi?", "opts": ["( )", "[ ]", "< >", "{ }"], "a": 2}, {"q": "Ko‘pchilik HTML taglari qanday tuzilishga ega?", "opts": ["faqat ochuvchi tag", "qavssiz yoziladi", "ochuvchi va yopuvchi tag", "faqat yopuvchi tag"], "a": 2}, {"q": "`<p>` tagining vazifasi nima?", "opts": ["paragraf yaratish", "rasm qo‘shish", "forma yaratish", "jadval yaratish"], "a": 0}, {"q": "`<h1>` tagi nima uchun ishlatiladi?", "opts": ["jadval yaratish uchun", "eng katta sarlavha uchun", "havola yaratish uchun", "rasm joylash uchun"], "a": 1}, {"q": "HTML'da nechta heading tag mavjud?", "opts": ["7 ta", "5 ta", "6 ta", "8 ta"], "a": 2}, {"q": "`<br>` tagining vazifasi nima?", "opts": ["qalin yozish", "rasm qo'shish", "yangi qatorga o'tkazish", "jadval yaratish"], "a": 2}, {"q": "`<hr>` tagi nima qiladi?", "opts": ["forma yaratadi", "rasm joylaydi", "havola yaratadi", "gorizontal chiziq chizadi"], "a": 3}, {"q": "`<a>` tagi nima uchun ishlatiladi?", "opts": ["havola yaratish uchun", "video qo'shish uchun", "rasm chiqarish uchun", "jadval yaratish uchun"], "a": 0}, {"q": "`<img>` tagining vazifasi nima?", "opts": ["video qo'shish", "rasm joylashtirish", "audio qo'shish", "forma yaratish"], "a": 1}, {"q": "`<img>` tagi yopuvchi tagga egami?", "opts": ["faqat HTML4 da", "ha", "faqat CSS bilan", "yo'q"], "a": 3}, {"q": "`<ul>` tagi nima uchun ishlatiladi?", "opts": ["tartiblangan ro'yxat yaratish uchun", "forma yaratish uchun", "tartiblanmagan ro'yxat yaratish uchun", "jadval yaratish uchun"], "a": 2}, {"q": "`<ol>` tagining vazifasi nima?", "opts": ["havola yaratish", "rasm chiqarish", "tartiblangan ro'yxat yaratish", "tartiblanmagan ro'yxat yaratish"], "a": 2}, {"q": "`<li>` tagi qayerda ishlatiladi?", "opts": ["rasm uchun", "ro'yxat elementlari uchun", "video uchun", "jadval uchun"], "a": 1}, {"q": "`<table>` tagi nima uchun ishlatiladi?", "opts": ["rasm chiqarish uchun", "jadval yaratish uchun", "forma yaratish uchun", "havola yaratish uchun"], "a": 1}, {"q": "`<tr>` tagining vazifasi nima?", "opts": ["jadval sarlavhasini yaratish", "jadvalni yopish", "jadval ustunini yaratish", "jadval qatorini yaratish"], "a": 3}, {"q": "`<td>` tagi nima uchun ishlatiladi?", "opts": ["jadval qatori uchun", "jadval chegarasi uchun", "jadval sarlavhasi uchun", "jadval katagi uchun"], "a": 3}, {"q": "`<th>` tagining vazifasi nima?", "opts": ["oddiy katak yaratish", "jadvalni yopish", "jadval qatori yaratish", "jadval sarlavha katagi yaratish"], "a": 3}, {"q": "`<form>` tagi nima uchun ishlatiladi?", "opts": ["forma yaratish uchun", "video chiqarish uchun", "jadval yaratish uchun", "rasm chiqarish uchun"], "a": 0}, {"q": "`<input>` tagining vazifasi nima?", "opts": ["havola yaratish", "foydalanuvchidan ma'lumot olish", "jadval yaratish", "rasm chiqarish"], "a": 1}, {"q": "`<button>` tagi nima uchun ishlatiladi?", "opts": ["rasm chiqarish uchun", "tugma yaratish uchun", "video qo'shish uchun", "jadval yaratish uchun"], "a": 1}, {"q": "`<div>` tagining asosiy vazifasi nima?", "opts": ["elementlarni guruhlash", "havola yaratish", "rasm chiqarish", "audio qo'shish"], "a": 0}, {"q": "`<span>` tagi odatda nima uchun ishlatiladi?", "opts": ["matnning bir qismini belgilash uchun", "video chiqarish uchun", "jadval yaratish uchun", "forma yaratish uchun"], "a": 0}, {"q": "`<strong>` tagi nima qiladi?", "opts": ["matnni yashiradi", "rasm qo'shadi", "matnni muhim (qalin) ko'rsatadi", "matnni kichraytiradi"], "a": 2}, {"q": "`<em>` tagining vazifasi nima?", "opts": ["forma yaratish", "jadval yaratish", "matnga urg'u berish", "rasm chiqarish"], "a": 2}, {"q": "`<head>` tagi nima uchun ishlatiladi?", "opts": ["asosiy matnni chiqarish", "forma yaratish", "sahifa haqidagi ma'lumotlarni saqlash", "rasm joylashtirish"], "a": 2}, {"q": "`<body>` tagining vazifasi nima?", "opts": ["metadata saqlash", "foydalanuvchiga ko'rinadigan kontentni joylashtirish", "CSS yozish", "JavaScript yaratish"], "a": 1}, {"q": "`<title>` tagi qayerda joylashadi?", "opts": ["body ichida", "form ichida", "div ichida", "head ichida"], "a": 3}, {"q": "HTML taglarining asosiy vazifasi nima?", "opts": ["operatsion tizim yaratish", "server yaratish", "veb sahifa tuzilmasini yaratish", "ma'lumotlar bazasini boshqarish"], "a": 2}, {"q": "HTML Taglar mavzusining asosiy vazifasi nima?", "opts": ["animatsiya yaratish", "veb sahifadagi elementlarni belgilash va tuzish", "dastur kompilyatsiya qilish", "dizayn yaratish"], "a": 1}]}, {"name": "Formalar (input, select)", "emoji": "📝", "questions": [{"q": "HTML'da `<form>` tegi nima uchun ishlatiladi?", "opts": ["video qo'shish uchun", "foydalanuvchi ma'lumotlarini yig'ish uchun", "jadval yaratish uchun", "rasm joylashtirish uchun"], "a": 1}, {"q": "`<input>` tegi nima vazifa bajaradi?", "opts": ["jadval yaratadi", "rasm chiqaradi", "ro'yxat yaratadi", "foydalanuvchidan ma'lumot kiritishni ta'minlaydi"], "a": 3}, {"q": "`<input>` tegi yopuvchi tegga egami?", "opts": ["faqat CSS bilan", "ha", "yo'q", "faqat HTML4 da"], "a": 2}, {"q": "`type=\"text\"` nimani bildiradi?", "opts": ["matn kiritish maydoni", "tugma", "elektron pochta maydoni", "parol maydoni"], "a": 0}, {"q": "`type=\"password\"` nima uchun ishlatiladi?", "opts": ["parol kiritish uchun", "sana uchun", "email uchun", "telefon raqami uchun"], "a": 0}, {"q": "`type=\"email\"` nima vazifa bajaradi?", "opts": ["matn kiritish uchun", "email manzil kiritish uchun", "parol kiritish uchun", "tugma yaratish uchun"], "a": 1}, {"q": "`type=\"number\"` nima uchun ishlatiladi?", "opts": ["rasm yuklash uchun", "email kiritish uchun", "matn kiritish uchun", "son kiritish uchun"], "a": 3}, {"q": "`type=\"date\"` nima uchun ishlatiladi?", "opts": ["vaqt tanlash uchun", "fayl yuklash uchun", "matn yozish uchun", "sana tanlash uchun"], "a": 3}, {"q": "`type=\"file\"` nima qiladi?", "opts": ["video yuklaydi", "rasm chiqaradi", "fayl yuklash imkonini beradi", "jadval yaratadi"], "a": 2}, {"q": "`type=\"submit\"` tugmasining vazifasi nima?", "opts": ["rasm yuklash", "formani o'chirish", "matn yozish", "formani yuborish"], "a": 3}, {"q": "`type=\"reset\"` nima qiladi?", "opts": ["rasm yuklaydi", "formani yuboradi", "forma maydonlarini tozalaydi", "sahifani yopadi"], "a": 2}, {"q": "`placeholder` atributining vazifasi nima?", "opts": ["maydonni yashirish", "maydonda ko'rsatma matn chiqarish", "formani yuborish", "maydonni bloklash"], "a": 1}, {"q": "`required` atributi nima qiladi?", "opts": ["maydonni yashiradi", "maydonni majburiy qiladi", "maydonni bloklaydi", "maydonni o'chiradi"], "a": 1}, {"q": "`value` atributi nima uchun ishlatiladi?", "opts": ["formani yuborish uchun", "boshlang'ich qiymat berish uchun", "maydonni yashirish uchun", "maydonni o'chirish uchun"], "a": 1}, {"q": "`name` atributining vazifasi nima?", "opts": ["maydon rangini o'zgartirish", "matnni formatlash", "maydon hajmini belgilash", "formadagi ma'lumot nomini belgilash"], "a": 3}, {"q": "`<label>` tegi nima uchun ishlatiladi?", "opts": ["video qo'shish uchun", "input maydoniga izoh berish uchun", "rasm chiqarish uchun", "jadval yaratish uchun"], "a": 1}, {"q": "`<select>` tegi nima uchun ishlatiladi?", "opts": ["parol kiritish uchun", "jadval yaratish uchun", "ochiluvchi ro'yxat yaratish uchun", "rasm yuklash uchun"], "a": 2}, {"q": "`<option>` tegi qayerda ishlatiladi?", "opts": ["table ichida", "select ichida", "form tashqarisida", "div ichida"], "a": 1}, {"q": "Select elementida nechta option bo'lishi mumkin?", "opts": ["faqat 10 ta", "faqat 2 ta", "faqat 5 ta", "istalgancha"], "a": 3}, {"q": "`selected` atributi nima qiladi?", "opts": ["optionni yashiradi", "optionni bloklaydi", "optionni oldindan tanlab qo'yadi", "optionni o'chiradi"], "a": 2}, {"q": "`<textarea>` tegi nima uchun ishlatiladi?", "opts": ["tugma yaratish uchun", "rasm yuklash uchun", "ko'p qatorli matn kiritish uchun", "jadval yaratish uchun"], "a": 2}, {"q": "`rows` atributi textarea'da nimani belgilaydi?", "opts": ["qatorlar sonini", "shriftini", "rangini", "ustunlar sonini"], "a": 0}, {"q": "`cols` atributi textarea'da nimani belgilaydi?", "opts": ["qatorlar sonini", "ustunlar sonini", "rangini", "balandligini"], "a": 1}, {"q": "`type=\"radio\"` nima uchun ishlatiladi?", "opts": ["bir nechta variant tanlash uchun", "matn yozish uchun", "sana tanlash uchun", "bitta variantni tanlash uchun"], "a": 3}, {"q": "`type=\"checkbox\"` nima uchun ishlatiladi?", "opts": ["email kiritish uchun", "fayl yuklash uchun", "bitta variant tanlash uchun", "bir nechta variant tanlash uchun"], "a": 3}, {"q": "`disabled` atributi nima qiladi?", "opts": ["elementni yuboradi", "elementni nusxalaydi", "elementni faol bo'lmagan holatga o'tkazadi", "elementni o'chiradi"], "a": 2}, {"q": "`readonly` atributining vazifasi nima?", "opts": ["qiymatni yuboradi", "qiymatni o'qish mumkin, lekin o'zgartirib bo'lmaydi", "qiymatni yashiradi", "qiymatni o'chiradi"], "a": 1}, {"q": "HTML formalarining asosiy maqsadi nima?", "opts": ["sahifani bezash", "video joylash", "foydalanuvchi ma'lumotlarini yig'ish", "rasm chiqarish"], "a": 2}, {"q": "Input va Select elementlari qayerda ishlatiladi?", "opts": ["faqat CSS ichida", "faqat head ichida", "faqat body tashqarisida", "formalar ichida"], "a": 3}, {"q": "Form, Input va Select mavzusining asosiy vazifasi nima?", "opts": ["server boshqarish", "animatsiya yaratish", "foydalanuvchidan ma'lumot olish va tanlov yaratish", "dizayn yaratish"], "a": 2}]}, {"name": "CSS xossalari", "emoji": "🎨", "questions": [{"q": "CSS nima uchun ishlatiladi?", "opts": ["Server boshqarish uchun", "HTML elementlariga uslub berish uchun", "Dastur kompilyatsiya qilish uchun", "Ma'lumotlar bazasi yaratish uchun"], "a": 1}, {"q": "CSS qisqartmasining to'liq nomi nima?", "opts": ["Cascading Style Sheets", "Cascading System Sheet", "Color Sheet Structure", "Creative Style System"], "a": 0}, {"q": "CSS xossasi (property) nima?", "opts": ["HTML tegi", "elementning ko'rinishini belgilovchi qoida", "JavaScript funksiyasi", "Ma'lumot turi"], "a": 1}, {"q": "color xossasi nima uchun ishlatiladi?", "opts": ["fon rangini o'zgartirish uchun", "elementni yashirish uchun", "matn rangini o'zgartirish uchun", "chegara yaratish uchun"], "a": 2}, {"q": "background-color xossasi nima qiladi?", "opts": ["rasm joylashtiradi", "matn rangini o'zgartiradi", "fon rangini o'zgartiradi", "matnni markazlaydi"], "a": 2}, {"q": "font-size xossasi nima uchun ishlatiladi?", "opts": ["shrift turini tanlash uchun", "matnni qalin qilish uchun", "matn o'lchamini belgilash uchun", "matn rangini o'zgartirish uchun"], "a": 2}, {"q": "font-family xossasi nima qiladi?", "opts": ["matnni yashiradi", "shrift turini belgilaydi", "shrift rangini o'zgartiradi", "shrift hajmini belgilaydi"], "a": 1}, {"q": "font-weight xossasi nima uchun ishlatiladi?", "opts": ["shrift turini tanlash uchun", "matnni markazlash uchun", "matn qalinligini belgilash uchun", "matn rangini o'zgartirish uchun"], "a": 2}, {"q": "text-align xossasi nima qiladi?", "opts": ["matnni tekislaydi", "shriftni almashtiradi", "matn rangini o'zgartiradi", "matnni yashiradi"], "a": 0}, {"q": "text-decoration xossasi nima uchun ishlatiladi?", "opts": ["rasm joylashtirish uchun", "elementni yashirish uchun", "fon rangini o'zgartirish uchun", "matnga bezak berish uchun"], "a": 3}, {"q": "width xossasi nima qiladi?", "opts": ["element kengligini belgilaydi", "element balandligini belgilaydi", "element rangini belgilaydi", "element joylashuvini o'zgartiradi"], "a": 0}, {"q": "height xossasi nima qiladi?", "opts": ["element rangini belgilaydi", "element kengligini belgilaydi", "matnni markazlaydi", "element balandligini belgilaydi"], "a": 3}, {"q": "border xossasi nima uchun ishlatiladi?", "opts": ["element chegarasini yaratish uchun", "elementni yashirish uchun", "matn rangini o'zgartirish uchun", "fon rangini berish uchun"], "a": 0}, {"q": "border-color nima qiladi?", "opts": ["matn rangini belgilaydi", "fon rangini belgilaydi", "shrift rangini belgilaydi", "chegara rangini belgilaydi"], "a": 3}, {"q": "border-width xossasi nima uchun ishlatiladi?", "opts": ["chegara qalinligini belgilash uchun", "element kengligini belgilash uchun", "shrift hajmini belgilash uchun", "element balandligini belgilash uchun"], "a": 0}, {"q": "margin xossasi nima qiladi?", "opts": ["ichki bo'shliqni belgilaydi", "tashqi bo'shliqni belgilaydi", "chegara yaratadi", "rang o'zgartiradi"], "a": 1}, {"q": "padding xossasi nima qiladi?", "opts": ["tashqi bo'shliqni belgilaydi", "ichki bo'shliqni belgilaydi", "elementni yashiradi", "matn rangini o'zgartiradi"], "a": 1}, {"q": "display xossasi nima uchun ishlatiladi?", "opts": ["shrift tanlash uchun", "rang berish uchun", "elementning ko'rinish turini belgilash uchun", "rasm qo'shish uchun"], "a": 2}, {"q": "display: none; nima qiladi?", "opts": ["elementni markazlaydi", "elementni nusxalaydi", "elementni kattalashtiradi", "elementni yashiradi"], "a": 3}, {"q": "background-image xossasi nima uchun ishlatiladi?", "opts": ["video qo'shish uchun", "fon rasmi qo'yish uchun", "matn rasmi qo'yish uchun", "rasmni o'chirish uchun"], "a": 1}, {"q": "opacity xossasi nima qiladi?", "opts": ["element shaffofligini belgilaydi", "element rangini o'zgartiradi", "elementni markazlaydi", "element hajmini o'zgartiradi"], "a": 0}, {"q": "cursor xossasi nima uchun ishlatiladi?", "opts": ["rasm joylashtirish uchun", "matn rangini o'zgartirish uchun", "shrift tanlash uchun", "sichqoncha ko'rinishini o'zgartirish uchun"], "a": 3}, {"q": "overflow xossasi nima qiladi?", "opts": ["sig'magan kontentni boshqaradi", "matn rangini o'zgartiradi", "fon rangini beradi", "shriftni almashtiradi"], "a": 0}, {"q": "visibility xossasi nima uchun ishlatiladi?", "opts": ["element ko'rinishini boshqarish uchun", "jadval yaratish uchun", "rang berish uchun", "rasm yuklash uchun"], "a": 0}, {"q": "max-width nima qiladi?", "opts": ["maksimal balandlikni belgilaydi", "minimal balandlikni belgilaydi", "maksimal kenglikni belgilaydi", "minimal kenglikni belgilaydi"], "a": 2}, {"q": "min-width nima qiladi?", "opts": ["maksimal kenglikni belgilaydi", "minimal kenglikni belgilaydi", "minimal balandlikni belgilaydi", "maksimal balandlikni belgilaydi"], "a": 1}, {"q": "line-height xossasi nima uchun ishlatiladi?", "opts": ["elementni yashirish uchun", "qatorlar orasidagi masofani belgilash uchun", "matn rangini o'zgartirish uchun", "shriftni tanlash uchun"], "a": 1}, {"q": "CSS xossalari qayerda yoziladi?", "opts": ["faqat body tashqarisida", "selector ichidagi blokda", "HTML kommentariyasida", "faqat JavaScript ichida"], "a": 1}, {"q": "CSS xossalarining asosiy vazifasi nima?", "opts": ["elementlarning ko'rinishini boshqarish", "ma'lumot saqlash", "server yaratish", "dastur kompilyatsiya qilish"], "a": 0}, {"q": "CSS xossalari mavzusining asosiy vazifasi nima?", "opts": ["veb sahifadagi elementlarning dizayni va ko'rinishini boshqarish", "JavaScript kodlarini yozish", "ma'lumotlar bazasini yaratish", "serverni boshqarish"], "a": 0}]}, {"name": "Position", "emoji": "📍", "questions": [{"q": "CSS position xossasi nima uchun ishlatiladi?", "opts": ["elementning joylashuvini belgilash uchun", "shrift tanlash uchun", "rasm qo'shish uchun", "matn rangini o'zgartirish uchun"], "a": 0}, {"q": "position: static nima qiladi?", "opts": ["elementni markazlaydi", "standart joylashuvni beradi", "elementni yashiradi", "elementni yopadi"], "a": 1}, {"q": "position: relative nima qiladi?", "opts": ["elementni o'z joyidan siljitadi", "elementni o'chiradi", "elementni nusxalaydi", "elementni yashiradi"], "a": 0}, {"q": "position: absolute nima qiladi?", "opts": ["elementni yashiradi", "faqat markazda turadi", "faqat pastga joylashadi", "eng yaqin positioned elementga nisbatan joylashadi"], "a": 3}, {"q": "position: fixed nima qiladi?", "opts": ["elementni kattalashtiradi", "elementni o'chiradi", "ekranga nisbatan qotirib qo'yadi", "sahifada harakatlanadi"], "a": 2}, {"q": "position: sticky nima qiladi?", "opts": ["elementni o'chiradi", "faqat pastda turadi", "faqat markazda turadi", "scrollga qarab yopishib qoladi"], "a": 3}, {"q": "position xossasi nechta asosiy qiymatga ega?", "opts": ["3 ta", "5 ta", "4 ta", "6 ta"], "a": 1}, {"q": "position: absolute qaysi elementga bog'liq?", "opts": ["faqat html ga", "eng yaqin position berilgan ota elementga", "body ga har doim", "faqat footer ga"], "a": 1}, {"q": "position: fixed element qayerga bog'liq?", "opts": ["viewport (ekran)", "body ichidagi div", "parent element", "table"], "a": 0}, {"q": "top xossasi nima qiladi?", "opts": ["shriftni o'zgartiradi", "matn rangini o'zgartiradi", "elementni yuqoridan siljitadi", "elementni yashiradi"], "a": 2}, {"q": "left xossasi nima qiladi?", "opts": ["matnni o'zgartiradi", "fon qo'yadi", "elementni yashiradi", "elementni chapdan siljitadi"], "a": 3}, {"q": "right xossasi nima qiladi?", "opts": ["elementni o'ngdan siljitadi", "border qo'shadi", "shriftni o'zgartiradi", "elementni yashiradi"], "a": 0}, {"q": "bottom xossasi nima qiladi?", "opts": ["elementni yashiradi", "rasm qo'yadi", "matnni markazlaydi", "elementni pastdan siljitadi"], "a": 3}, {"q": "position ishlashi uchun qaysi xossalar ishlatiladi?", "opts": ["margin, padding", "display, float", "color, font-size", "top, left, right, bottom"], "a": 3}, {"q": "static positionda top ishlaydimi?", "opts": ["yo'q", "ha", "faqat HTML5 da", "faqat CSS3 da"], "a": 0}, {"q": "z-index nima uchun ishlatiladi?", "opts": ["elementlar ustma-ustligini boshqarish uchun", "matn rangini o'zgartirish uchun", "rasm qo'shish uchun", "shriftni o'zgartirish uchun"], "a": 0}, {"q": "z-index qachon ishlaydi?", "opts": ["faqat staticda", "har doim", "position berilgan elementlarda", "faqat flexda"], "a": 2}, {"q": "qaysi position scroll bilan birga harakat qiladi?", "opts": ["absolute", "relative", "fixed", "sticky"], "a": 1}, {"q": "qaysi position scrollda joyida qoladi?", "opts": ["fixed", "relative", "inherit", "static"], "a": 0}, {"q": "sticky position qachon ishlaydi?", "opts": ["scroll paytida", "faqat hoverda", "faqat clickda", "faqat bosilganda"], "a": 0}, {"q": "absolute positionda element nimaga chiqib ketishi mumkin?", "opts": ["hech qachon chiqmaydi", "faqat markazda qoladi", "faqat pastda turadi", "normal oqimdan chiqadi"], "a": 3}, {"q": "relative position nima o'zgartiradi?", "opts": ["elementning asl joyiga nisbatan joylashuvini", "shriftini", "borderini", "rangini"], "a": 0}, {"q": "static positionning asosiy xususiyati nima?", "opts": ["harakatlanuvchi", "default holat", "sticky", "fixed"], "a": 1}, {"q": "position: absolute ishlatilganda element nima bo'ladi?", "opts": ["rasmga aylanadi", "matn yo'qoladi", "normal layoutdan chiqadi", "rang o'zgaradi"], "a": 2}, {"q": "fixed position qayerda ko'p ishlatiladi?", "opts": ["rasm joylashda", "navbarlarda", "formalarda", "jadvalda"], "a": 1}, {"q": "sticky position qayerda ko'p ishlatiladi?", "opts": ["video ichida", "form ichida", "headerlarda", "rasmda"], "a": 2}, {"q": "position xossasi CSS ning qaysi qismiga kiradi?", "opts": ["layout (joylashuv)", "matn", "rang", "shrift"], "a": 0}, {"q": "position yordamida nima qilish mumkin?", "opts": ["matn yozish", "rasm yuklash", "elementni aniq joyga joylashtirish", "fayl ochish"], "a": 2}, {"q": "position ishlatilganda eng muhim narsa nima?", "opts": ["shrift", "koordinatalar (top, left, right, bottom)", "rang", "border"], "a": 1}, {"q": "CSS Position mavzusining asosiy vazifasi nima?", "opts": ["fayl saqlash", "elementlarni sahifada aniq joylashtirish", "matn yozish", "server boshqarish"], "a": 1}]}, {"name": "Flexbox", "emoji": "📦", "questions": [{"q": "Flexbox nima uchun ishlatiladi?", "opts": ["elementlarni tartibli joylashtirish uchun", "form yaratish uchun", "rang berish uchun", "rasm yuklash uchun"], "a": 0}, {"q": "Flexbox qaysi CSS xossasi orqali yoqiladi?", "opts": ["position: flex", "display: flex", "float: flex", "align: flex"], "a": 1}, {"q": "Flex container nima?", "opts": ["input elementi", "rasm elementi", "display: flex berilgan element", "table elementi"], "a": 2}, {"q": "Flex item nima?", "opts": ["faqat matn", "flex container ichidagi elementlar", "faqat rasm", "form elementi"], "a": 1}, {"q": "flex-direction nima uchun ishlatiladi?", "opts": ["elementlar yo'nalishini belgilash uchun", "border qo'yish uchun", "rang berish uchun", "font tanlash uchun"], "a": 0}, {"q": "flex-direction: row nima qiladi?", "opts": ["yashiradi", "elementlarni gorizontal joylashtiradi", "markazlaydi", "vertikal joylashtiradi"], "a": 1}, {"q": "flex-direction: column nima qiladi?", "opts": ["yashiradi", "kattalashtiradi", "gorizontal joylashtiradi", "elementlarni vertikal joylashtiradi"], "a": 3}, {"q": "justify-content nima uchun ishlatiladi?", "opts": ["border qo'yish uchun", "matn rangini o'zgartirish uchun", "rasm qo'yish uchun", "gorizontal tekislash uchun"], "a": 3}, {"q": "align-items nima qiladi?", "opts": ["rasm qo'yadi", "vertikal tekislashni boshqaradi", "font o'zgartiradi", "rang beradi"], "a": 1}, {"q": "align-content qachon ishlatiladi?", "opts": ["faqat inputda", "faqat rasmda", "faqat bitta elementda", "ko'p qatorli flexda"], "a": 3}, {"q": "flex-wrap nima qiladi?", "opts": ["font o'zgartiradi", "rang beradi", "elementlarni qatorga sig'masa pastga tushiradi", "yashiradi"], "a": 2}, {"q": "flex-wrap: wrap nima qiladi?", "opts": ["elementlarni yangi qatorga o'tkazadi", "o'chiradi", "yashiradi", "markazlaydi"], "a": 0}, {"q": "flex-grow nima uchun ishlatiladi?", "opts": ["elementning kattalashishini boshqaradi", "position belgilaydi", "rangni o'zgartiradi", "border qo'yadi"], "a": 0}, {"q": "flex-shrink nima qiladi?", "opts": ["matnni yashiradi", "rasm qo'yadi", "rangni o'zgartiradi", "element kichrayishini boshqaradi"], "a": 3}, {"q": "flex-basis nima?", "opts": ["border", "margin", "rang", "elementning boshlang'ich o'lchami"], "a": 3}, {"q": "flex shorthand nima?", "opts": ["faqat rang berish", "faqat position", "faqat border", "grow, shrink va basisni birga yozish"], "a": 3}, {"q": "order nima uchun ishlatiladi?", "opts": ["rang berish uchun", "rasm qo'yish uchun", "font o'zgartirish uchun", "element tartibini o'zgartirish uchun"], "a": 3}, {"q": "default flex-direction qanday?", "opts": ["column", "center", "none", "row"], "a": 3}, {"q": "justify-content: center nima qiladi?", "opts": ["o'ngga suradi", "yashiradi", "elementlarni markazga joylaydi", "chapga suradi"], "a": 2}, {"q": "align-items: center nima qiladi?", "opts": ["gorizontal markazlaydi", "kattalashtiradi", "yashiradi", "vertikal markazlaydi"], "a": 3}, {"q": "flex container bo'lishi uchun nima kerak?", "opts": ["display: flex", "position: flex", "float: flex", "align: flex"], "a": 0}, {"q": "flexbox qaysi layout turiga kiradi?", "opts": ["ikki o'lchovli layout", "fixed layout", "bir o'lchovli layout", "static layout"], "a": 2}, {"q": "Flexbox qaysi yo'nalishda ishlaydi?", "opts": ["faqat diagonal", "asosiy o'q bo'yicha", "faqat markaz", "faqat vertikal"], "a": 1}, {"q": "gap (gap) xossasi nima qiladi?", "opts": ["font o'zgartiradi", "border qo'yadi", "rang beradi", "elementlar orasidagi bo'shliqni belgilaydi"], "a": 3}, {"q": "flex itemlar nimaga qarab joylashadi?", "opts": ["rangga", "container xossalariga", "borderga", "matnga"], "a": 1}, {"q": "align-self nima qiladi?", "opts": ["hammasini yashiradi", "font o'zgartiradi", "rang beradi", "bitta elementni alohida tekislaydi"], "a": 3}, {"q": "flexbox qaysi muammoni hal qiladi?", "opts": ["fayl ochish", "serverni boshqarish", "database yaratish", "joylashuvni oson boshqarish"], "a": 3}, {"q": "flex container ichida elementlar qanday oqimda joylashadi?", "opts": ["HTML oqimida", "JS oqimida", "CSS oqimida", "flex oqimida"], "a": 3}, {"q": "flexbox ishlatilganda elementlar…", "opts": ["moslashuvchan bo'ladi", "o'chadi", "static bo'ladi", "yashirinadi"], "a": 0}, {"q": "Flexbox mavzusining asosiy vazifasi nima?", "opts": ["server yaratish", "rang berish", "elementlarni moslashuvchan va tartibli joylashtirish", "rasm yuklash"], "a": 2}]}, {"name": "Grid", "emoji": "🔲", "questions": [{"q": "CSS Grid nima uchun ishlatiladi?", "opts": ["form yaratish uchun", "rasm yuklash uchun", "rang berish uchun", "ikki o‘lchovli layout yaratish uchun"], "a": 3}, {"q": "Grid qaysi CSS xossasi bilan yoqiladi?", "opts": ["align: grid", "flex: grid", "position: grid", "display: grid"], "a": 3}, {"q": "Grid container nima?", "opts": ["rasm elementi", "display: grid berilgan element", "input elementi", "button elementi"], "a": 1}, {"q": "Grid item nima?", "opts": ["faqat matn", "faqat rasm", "grid container ichidagi elementlar", "faqat form"], "a": 2}, {"q": "grid-template-columns nima uchun ishlatiladi?", "opts": ["ustunlar sonini va o‘lchamini belgilash uchun", "margin berish uchun", "rang berish uchun", "font tanlash uchun"], "a": 0}, {"q": "grid-template-rows nima qiladi?", "opts": ["border qo‘yadi", "qatorlar soni va o‘lchamini belgilaydi", "ustunlarni yashiradi", "rang beradi"], "a": 1}, {"q": "Grid qaysi layout turiga kiradi?", "opts": ["fixed layout", "static layout", "bir o‘lchovli layout", "ikki o‘lchovli layout"], "a": 3}, {"q": "Flexbox va Grid farqi nimada?", "opts": ["Grid 2D, Flexbox 1D", "Grid faqat rang uchun", "Flexbox faqat rasm uchun", "ikkalasi bir xil"], "a": 0}, {"q": "gap xossasi Gridda nima qiladi?", "opts": ["font o‘zgartiradi", "rang beradi", "elementlar orasidagi masofani belgilaydi", "border qo‘yadi"], "a": 2}, {"q": "grid-column nima uchun ishlatiladi?", "opts": ["font o‘zgartiradi", "rang beradi", "elementning ustunlarda joylashishini belgilaydi", "margin beradi"], "a": 2}, {"q": "grid-row nima qiladi?", "opts": ["elementning qatorlardagi joyini belgilaydi", "border qo‘yadi", "yashiradi", "rang beradi"], "a": 0}, {"q": "repeat() funksiyasi nima uchun ishlatiladi?", "opts": ["ustun yoki qatorlarni takrorlash uchun", "rang berish uchun", "rasm yuklash uchun", "font tanlash uchun"], "a": 0}, {"q": "auto-fit nima qiladi?", "opts": ["elementlarni yashiradi", "border qo‘yadi", "rang beradi", "grid elementlarini avtomatik moslaydi"], "a": 3}, {"q": "auto-fill nima qiladi?", "opts": ["font o‘zgartiradi", "faqat yashiradi", "margin beradi", "bo‘sh joylarni ham to‘ldiradi"], "a": 3}, {"q": "grid-area nima uchun ishlatiladi?", "opts": ["rang berish uchun", "element joylashuvini belgilash uchun", "font tanlash uchun", "rasm yuklash uchun"], "a": 1}, {"q": "grid-template-areas nima qiladi?", "opts": ["layoutni nomlangan hududlarga ajratadi", "rang beradi", "border qo‘yadi", "font o‘zgartiradi"], "a": 0}, {"q": "Grid container ichida nechta ustun bo‘lishi mumkin?", "opts": ["faqat 1 ta", "faqat 2 ta", "istalgancha", "faqat 3 ta"], "a": 2}, {"q": "Grid container ichida nechta qator bo‘lishi mumkin?", "opts": ["faqat 3 ta", "faqat 1 ta", "istalgancha", "faqat 2 ta"], "a": 2}, {"q": "justify-items nima qiladi?", "opts": ["elementlarni gorizontal tekislaydi", "border qo‘yadi", "yashiradi", "rang beradi"], "a": 0}, {"q": "align-items nima qiladi?", "opts": ["elementlarni vertikal tekislaydi", "rang beradi", "font o‘zgartiradi", "margin beradi"], "a": 0}, {"q": "justify-content nima qiladi?", "opts": ["gridni gorizontal joylashtiradi", "rang beradi", "border qo‘yadi", "font o‘zgartiradi"], "a": 0}, {"q": "align-content nima qiladi?", "opts": ["ko‘p qatorli gridni vertikal boshqaradi", "rang beradi", "font o‘zgartiradi", "rasm qo‘yadi"], "a": 0}, {"q": "Grid qaysi muammolarni hal qiladi?", "opts": ["murakkab layoutlarni oson yaratish", "fayl ochish", "serverni boshqarish", "database yaratish"], "a": 0}, {"q": "Grid itemlar qanday joylashadi?", "opts": ["tasodifiy", "faqat ustun bo‘yicha", "qator va ustun bo‘yicha", "faqat qator bo‘yicha"], "a": 2}, {"q": "Gridda asosiy yo‘nalishlar nechta?", "opts": ["1 ta", "4 ta", "2 ta (row va column)", "3 ta"], "a": 2}, {"q": "fr birligi nima uchun ishlatiladi?", "opts": ["border qo‘yish uchun", "font tanlash uchun", "bo‘sh joyni bo‘lish uchun", "rang berish uchun"], "a": 2}, {"q": "1fr nima degani?", "opts": ["mavjud bo‘sh joyning 1 qismi", "1 piksel", "1 foiz", "1 santimetr"], "a": 0}, {"q": "Grid layout qaysi turdagi sahifalar uchun qulay?", "opts": ["faqat rasm sahifalar uchun", "faqat matnli sahifalar uchun", "faqat formalar uchun", "murakkab dizaynli sahifalar uchun"], "a": 3}, {"q": "Gridning asosiy afzalligi nima?", "opts": ["faqat rasm joylash", "murakkab layoutni oson boshqarish", "faqat matn yozish", "faqat rang berish"], "a": 1}, {"q": "CSS Grid mavzusining asosiy vazifasi nima?", "opts": ["server yaratish", "fayl yuklash", "sahifani ustun va qatorlarga bo‘lib tartibli joylashtirish", "database boshqarish"], "a": 2}]}, {"name": "Responsive dizayn", "emoji": "📱", "questions": [{"q": "Responsive dizayn nima?", "opts": ["faqat kompyuter uchun dizayn", "faqat rasm uchun dizayn", "turli ekran o'lchamlariga moslashuvchi dizayn", "faqat mobil uchun dizayn"], "a": 2}, {"q": "Media query nima uchun ishlatiladi?", "opts": ["rasm yuklash uchun", "ekran o'lchamiga qarab CSS o'zgartirish uchun", "database uchun", "form yaratish uchun"], "a": 1}, {"q": "Media query CSSda qanday yoziladi?", "opts": ["@query", "@style", "@media", "@responsive"], "a": 2}, {"q": "Responsive dizayn asosiy maqsadi nima?", "opts": ["barcha qurilmalarda to'g'ri ko'rinish", "faqat HTML", "faqat desktop", "faqat server"], "a": 0}, {"q": "Mobile-first dizayn nima?", "opts": ["faqat tablet", "avval mobil, keyin katta ekran uchun dizayn", "faqat desktop", "faqat CSS"], "a": 1}, {"q": "max-width media query nima qiladi?", "opts": ["faqat font", "faqat height", "minimal kenglik", "maksimal kenglikgacha qoida ishlaydi"], "a": 3}, {"q": "min-width media query nima qiladi?", "opts": ["faqat rang", "maksimal kenglik", "faqat border", "minimal kenglikdan boshlab qoida ishlaydi"], "a": 3}, {"q": "@media screen nima uchun ishlatiladi?", "opts": ["rasm uchun", "video uchun", "ekran uchun stil qo'llash uchun", "form uchun"], "a": 2}, {"q": "Media query qayerda yoziladi?", "opts": ["JavaScript ichida faqat", "database ichida", "CSS faylda", "HTML ichida faqat body"], "a": 2}, {"q": "Responsive dizayn qaysi texnologiyaga asoslanadi?", "opts": ["SQL", "Python", "Java", "CSS media queries"], "a": 3}, {"q": "breakpoints nima?", "opts": ["rasm o'lchami", "dizayn o'zgaradigan nuqtalar", "font turi", "server turi"], "a": 1}, {"q": "768px odatda nimani bildiradi?", "opts": ["tablet breakpoint", "mobile", "desktop", "server"], "a": 0}, {"q": "480px odatda nimani bildiradi?", "opts": ["mobil ekran", "desktop", "laptop", "tablet"], "a": 0}, {"q": "1200px odatda nimani bildiradi?", "opts": ["mobile", "katta ekran (desktop)", "form", "tablet"], "a": 1}, {"q": "Media query ichida qaysi xossa o'zgartiriladi?", "opts": ["HTML tag", "database", "server", "CSS xossalari"], "a": 3}, {"q": "Responsive dizaynning foydasi nima?", "opts": ["faqat tezlik", "barcha qurilmalarda qulay ko'rinish", "faqat animatsiya", "faqat rang"], "a": 1}, {"q": "Media query faqat CSS da ishlatiladimi?", "opts": ["faqat JS", "faqat HTML", "ha", "yo'q"], "a": 2}, {"q": "orientation media query nima qiladi?", "opts": ["rangni o'zgartiradi", "fontni o'zgartiradi", "rasm qo'shadi", "ekran holatini (landscape/portrait) aniqlaydi"], "a": 3}, {"q": "landscape rejim nima?", "opts": ["gorizontal ekran", "kichik ekran", "vertikal ekran", "katta ekran"], "a": 0}, {"q": "portrait rejim nima?", "opts": ["gorizontal ekran", "server", "vertikal ekran", "desktop"], "a": 2}, {"q": "Media query ishlatilmasa nima bo'ladi?", "opts": ["dizayn moslashmaydi", "sayt o'chadi", "HTML yo'qoladi", "CSS ishlamaydi"], "a": 0}, {"q": "Responsive dizaynda eng muhim narsa nima?", "opts": ["rasm", "video", "moslashuvchan layout", "font"], "a": 2}, {"q": "@media print nima uchun ishlatiladi?", "opts": ["rasm uchun", "print (chop etish) uchun stil", "form uchun", "video uchun"], "a": 1}, {"q": "Mobile uchun odatda qaysi CSS ishlatiladi?", "opts": ["float", "table", "max-width media query", "static"], "a": 2}, {"q": "Desktop uchun odatda qaysi CSS ishlatiladi?", "opts": ["float", "min-width media query", "static", "max-height"], "a": 1}, {"q": "Responsive dizayn qaysi muammoni hal qiladi?", "opts": ["database", "server", "API", "turli ekranlarda moslashish"], "a": 3}, {"q": "Media query ichida AND nima qiladi?", "opts": ["shartlarni birlashtiradi", "ajratadi", "yashiradi", "o'chiradi"], "a": 0}, {"q": "Media query ishlatilganda layout nima bo'ladi?", "opts": ["buziladi", "o'chadi", "moslashadi", "statik bo'ladi"], "a": 2}, {"q": "Responsive dizayn qaysi qurilmalarni qamrab oladi?", "opts": ["telefon, tablet, desktop", "faqat telefon", "faqat server", "faqat desktop"], "a": 0}, {"q": "Media Query mavzusining asosiy vazifasi nima?", "opts": ["sahifani turli ekranlarga moslashtirish", "rasm yuklash", "database boshqarish ### Extracted images (11): - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_1.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_10.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_11.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_2.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_3.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_4.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_5.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_6.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_7.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_8.jpg` - `parsed-documents://20260605-124256-372664/4-chorak_HTML_CSS_test.docx/images/page_9.jpg`", "form yaratish"], "a": 0}]}];
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+let state = {}; // {topicIdx: {qIdx: selectedOptIdx}}
+let current = null;
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(s){
+  // backtick code formatting
+  return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+}
+
+function renderHome(){
+  const tc = document.getElementById('topics');
+  tc.innerHTML='';
+  let totalQ=0, totalDone=0, totalOk=0;
+  DATA.forEach((t,i)=>{
+    totalQ += t.questions.length;
+    const st = state[i]||{};
+    const done = Object.keys(st).length;
+    let ok=0;
+    for(const k in st){ if(st[k]===t.questions[k].a) ok++; }
+    totalDone+=done; totalOk+=ok;
+    const pct = t.questions.length ? Math.round(done/t.questions.length*100) : 0;
+    const card = document.createElement('div');
+    card.className='topic-card';
+    card.onclick=()=>openTopic(i);
+    card.innerHTML = `
+      <span class="topic-emoji">${t.emoji}</span>
+      <div class="topic-name">${esc(t.name)}</div>
+      <div style="color:var(--muted);font-size:.88rem">${t.questions.length} ta savol · ${done} yechilgan</div>
+      <div class="topic-progress"><div class="topic-progress-bar" style="width:${pct}%"></div></div>
+      <div class="topic-meta"><span>${ok}/${t.questions.length} to'g'ri</span><span class="topic-arrow">→</span></div>
+    `;
+    tc.appendChild(card);
+  });
+  document.getElementById('totalQs').textContent=totalQ;
+  document.getElementById('globalDone').textContent=totalDone;
+  document.getElementById('globalScore').textContent=totalDone?Math.round(totalOk/totalDone*100)+'%':'0%';
+}
+
+function openTopic(i){
+  current=i;
+  const t = DATA[i];
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('topicView').classList.remove('hidden');
+  document.getElementById('backBtn').classList.remove('hidden');
+  document.getElementById('navPill').textContent = t.emoji+' '+t.name;
+  document.getElementById('tEmoji').textContent=t.emoji;
+  document.getElementById('tName').textContent=t.name;
+  document.getElementById('tDesc').textContent=t.questions.length+' ta savol — har bir tanlovni bosing';
+  document.getElementById('tTotal').textContent=t.questions.length;
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('result').innerHTML='';
+  document.getElementById('topicView').className='';
+  document.getElementById('topicView').classList.add('topic-'+slug(t.name).split('-')[0]);
+  renderQs();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showHome(){
+  current=null;
+  document.getElementById('topicView').classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');
+  document.getElementById('backBtn').classList.add('hidden');
+  document.getElementById('navPill').textContent=DATA.length+' Mavzu';
+  renderHome();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const letters=['A','B','C','D'];
+
+function renderQs(){
+  const t = DATA[current];
+  const list = document.getElementById('qlist');
+  list.innerHTML='';
+  const st = state[current]||{};
+  t.questions.forEach((q,qi)=>{
+    const sel = st[qi];
+    const div = document.createElement('div');
+    div.className='q';
+    div.innerHTML = `
+      <div class="q-head">
+        <div class="q-num">${qi+1}</div>
+        <div class="q-text">${fmt(q.q)}</div>
+      </div>
+      <div class="opts">
+        ${q.opts.map((o,oi)=>{
+          let cls='opt';
+          let dis='';
+          if(sel!==undefined){
+            dis='disabled';
+            if(oi===q.a) cls+=' correct';
+            else if(oi===sel) cls+=' wrong';
+          }
+          return `<button class="${cls}" ${dis} data-q="${qi}" data-o="${oi}"><span class="opt-letter">${letters[oi]}</span><span>${fmt(o)}</span></button>`;
+        }).join('')}
+      </div>
+      ${sel!==undefined?`<div class="feedback show ${sel===q.a?'ok':'err'}">${sel===q.a?'✓ To\'g\'ri javob!':'✕ Noto\'g\'ri. To\'g\'ri javob: <b>'+letters[q.a]+'</b>'}</div>`:''}
+    `;
+    list.appendChild(div);
+  });
+  updateStats();
+}
+
+document.addEventListener('click',e=>{
+  const btn = e.target.closest('.opt');
+  if(!btn || current===null) return;
+  const qi=+btn.dataset.q, oi=+btn.dataset.o;
+  if(!state[current]) state[current]={};
+  if(state[current][qi]!==undefined) return;
+  state[current][qi]=oi;
+  renderQs();
+});
+
+function updateStats(){
+  const t = DATA[current];
+  const st = state[current]||{};
+  let ok=0,err=0;
+  for(const k in st){ if(st[k]===t.questions[k].a) ok++; else err++; }
+  const done = ok+err;
+  document.getElementById('tDone').textContent=done;
+  document.getElementById('tOk').textContent=ok;
+  document.getElementById('tErr').textContent=err;
+  document.getElementById('tBar').style.width=(done/t.questions.length*100)+'%';
+}
+
+function finish(){
+  const t = DATA[current];
+  const st = state[current]||{};
+  let ok=0;
+  for(const k in st){ if(st[k]===t.questions[k].a) ok++; }
+  const pct=Math.round(ok/t.questions.length*100);
+  let msg='💪 Mashq qiling, qaytadan urinib ko\'ring!';
+  let icon='📚';
+  if(pct>=90){msg='🏆 Zo\'r! Siz bu mavzuni mukammal bilasiz!';icon='🏆'}
+  else if(pct>=70){msg='🎉 Ajoyib natija! Bilim mustahkam.';icon='🎉'}
+  else if(pct>=50){msg='👍 Yaxshi, lekin yana o\'rganish kerak.';icon='📖'}
+  const r=document.getElementById('result');
+  r.innerHTML=`<div style="font-size:3rem">${icon}</div><h3>${esc(t.name)} — Yakunlandi!</h3><div class="score">${ok}/${t.questions.length}</div><div class="msg">${msg}<br><span style="font-size:.95rem;opacity:.8">Natija: ${pct}%</span></div>`;
+  r.classList.add('show');
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetTopic(){
+  if(current===null) return;
+  if(!confirm('Bu mavzuni qaytadan boshlaysizmi?')) return;
+  delete state[current];
+  document.getElementById('result').classList.remove('show');
+  renderQs();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderHome();
+</script>
+</body>
+</html>
